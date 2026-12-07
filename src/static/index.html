@@ -16,6 +16,9 @@
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
       <div id="user-controls">
+        <button id="manage-announcements" class="icon-button hidden" type="button">
+          <span aria-hidden="true">📣</span> Announcements
+        </button>
         <div id="user-status">
           <button id="login-button" class="icon-button">
             <span class="user-icon">👤</span>
@@ -28,6 +31,14 @@
         </div>
       </div>
     </header>
+
+    <div id="announcement-banner" class="announcement-banner hidden" role="region" aria-label="School announcements">
+      <span class="announcement-banner-icon" aria-hidden="true">📣</span>
+      <div>
+        <strong>School announcements</strong>
+        <ul id="active-announcements"></ul>
+      </div>
+    </div>
 
     <main>
       <section id="activities-container">
@@ -134,9 +145,50 @@
       </div>
     </div>
 
+    <dialog id="announcements-dialog" aria-labelledby="announcements-title">
+      <div class="announcements-heading">
+        <div>
+          <p class="announcements-eyebrow">KEEP EVERYONE IN THE LOOP</p>
+          <h3 id="announcements-title">Announcements</h3>
+          <p>Share updates with the school community.</p>
+        </div>
+        <button id="close-announcements" type="button" class="dialog-close" aria-label="Close announcements">&times;</button>
+      </div>
+      <div id="announcements-feedback" class="message hidden" role="status" aria-live="polite"></div>
+      <div class="announcements-layout">
+        <div class="announcements-list-panel">
+          <div class="announcements-section-heading">
+            <h4>All announcements</h4>
+            <span id="announcements-count"></span>
+          </div>
+          <div id="announcements-list" aria-live="polite"></div>
+        </div>
+        <form id="announcement-form" class="announcement-form">
+          <h4 id="announcement-form-title">Create announcement</h4>
+          <p>Dates are inclusive and follow UTC.</p>
+          <div class="form-group">
+            <label for="announcement-message">Message</label>
+            <textarea id="announcement-message" maxlength="500" rows="4" required placeholder="What would you like everyone to know?"></textarea>
+          </div>
+          <div class="announcement-dates">
+            <div class="form-group">
+              <label for="announcement-start">Start date <span>(optional)</span></label>
+              <input id="announcement-start" type="date" />
+            </div>
+            <div class="form-group">
+              <label for="announcement-expiration">Expiration date</label>
+              <input id="announcement-expiration" type="date" required />
+            </div>
+          </div>
+          <div class="announcement-form-actions">
+            <button type="submit" id="save-announcement">Publish announcement</button>
+            <button type="button" id="cancel-announcement-edit" class="secondary-button hidden">Cancel edit</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
     <script src="app.js"></script>
+    <script src="announcements.js"></script>
   </body>
-  <div class="announcement-banner">
-  📢 Activity registration is open until the end of the month. Don't lose your spot!
-</div>
 </html>
