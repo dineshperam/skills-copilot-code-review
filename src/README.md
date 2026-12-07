@@ -6,19 +6,20 @@ A super simple FastAPI application that allows students to view and sign up for 
 
 - View all available extracurricular activities
 - Sign up for activities
+- View active announcements and, when signed in, manage all announcements
 
 ## Getting Started
 
-1. Install the dependencies:
+1. Start MongoDB on `localhost:27017` and install the dependencies from the repository root:
 
    ```
-   pip install fastapi uvicorn
+   pip install -r requirements.txt
    ```
 
-2. Run the application:
+2. Run the application from the repository root:
 
    ```
-   python app.py
+   uvicorn src.app:app --reload
    ```
 
 3. Open your browser and go to:
@@ -31,6 +32,14 @@ A super simple FastAPI application that allows students to view and sign up for 
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| POST   | `/auth/login`                                                     | Sign in with a JSON `username` and `password`; sets a session cookie |
+| GET    | `/auth/check-session`                                             | Check the current session cookie                                    |
+| POST   | `/auth/logout`                                                    | Revoke the current session                                          |
+| GET    | `/announcements`                                                  | List currently active announcements                                 |
+| GET    | `/announcements/all`                                              | List all announcements (signed in)                                  |
+| POST   | `/announcements`                                                  | Create an announcement (signed in)                                  |
+| PUT    | `/announcements/{id}`                                             | Update an announcement (signed in)                                  |
+| DELETE | `/announcements/{id}`                                             | Delete an announcement (signed in)                                  |
 
 ## Data Model
 
@@ -43,8 +52,10 @@ The application uses a simple data model with meaningful identifiers:
    - Maximum number of participants allowed
    - List of student emails who are signed up
 
-2. **Students** - Uses email as identifier:
-   - Name
-   - Grade level
+2. **Announcements** - A message (up to 500 characters), optional `start_date`,
+   and required `expiration_date`, both in `YYYY-MM-DD` format. Dates are
+   inclusive UTC calendar days. An example is added once during initialization;
+   deleting it does not recreate it.
 
-All data is stored in memory, which means data will be reset when the server restarts.
+Data and authenticated sessions are stored in MongoDB. Sessions expire after
+12 hours. Use HTTPS in deployment so the session cookie is marked secure.
